@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FitLife Gym - Register</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="index.html">🏠 Home</a>
+            <a href="about.html">ℹ️ About</a>
+            <a href="services.html">🏋️ Services</a>
+            <a href="contact.html">📞 Contact</a>
+        </div>
+
+        <h1>📞 Register at FitLife Gym</h1>
+        
+        <p>Fill out the form below to start your fitness journey!</p>
+
+        <div id="errorMsg" class="error" style="display:none;">
+            ❌ All fields are required! Please fill out everything.
+        </div>
+        <div id="successMsg" class="success" style="display:none;">
+            ✅ Registration successful! Welcome to FitLife Gym! We'll contact you soon.
+        </div>
+
+        <form id="registerForm">
+            <label>Full Name *</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+            
+            <label>Email Address *</label>
+            <input type="email" id="email" placeholder="example@email.com" required>
+            
+            <label>Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+968 XXXX XXXX" required>
+            
+            <label>Select Membership *</label>
+            <select id="subscription" required>
+                <option value="">-- Select a plan --</option>
+                <option>Monthly Plan - $49/month</option>
+                <option>Yearly Plan - $399/year</option>
+                <option>Personal Training - $30/session</option>
+            </select>
+            
+            <label>Preferred Start Date</label>
+            <input type="date" id="startDate">
+            
+            <button type="submit">🏃‍♂️ Register Now</button>
+        </form>
+
+        <hr>
+
+        <div class="download-section">
+            <h3>📥 Download Resources</h3>
+            <button id="btn" onclick="downloadSchedule()">📄 Download Class Schedule (PDF)</button>
+            <button id="btn" onclick="downloadBrochure()" style="margin-left: 10px;">📘 Download Brochure (PDF)</button>
+        </div>
+
+        <div class="contact-info">
+            <h3>📍 Visit Us</h3>
+            <p>123 Fitness Street, Muscat, Oman</p>
+            <p>📞 Phone: +968 1234 5678</p>
+            <p>📧 Email: info@fitlifegym.com</p>
+        </div>
+    </div>
+
+    <script>
+        // Form validation
+        document.getElementById("registerForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let subscription = document.getElementById("subscription").value;
+            
+            // Validation check
+            if(name === "" || email === "" || phone === "" || subscription === "") {
+                document.getElementById("errorMsg").style.display = "block";
+                document.getElementById("successMsg").style.display = "none";
+                
+                // Auto hide error after 3 seconds
+                setTimeout(function() {
+                    document.getElementById("errorMsg").style.display = "none";
+                }, 3000);
+            } else {
+                // Email validation
+                let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if(!emailPattern.test(email)) {
+                    document.getElementById("errorMsg").innerHTML = "❌ Please enter a valid email address!";
+                    document.getElementById("errorMsg").style.display = "block";
+                    return;
+                }
+                
+                // Phone validation (basic)
+                if(phone.length < 8) {
+                    document.getElementById("errorMsg").innerHTML = "❌ Please enter a valid phone number!";
+                    document.getElementById("errorMsg").style.display = "block";
+                    return;
+                }
+                
+                // Success
+                document.getElementById("errorMsg").style.display = "none";
+                document.getElementById("successMsg").style.display = "block";
+                
+                // Reset form
+                document.getElementById("registerForm").reset();
+                
+                // Auto hide success after 3 seconds
+                setTimeout(function() {
+                    document.getElementById("successMsg").style.display = "none";
+                }, 4000);
+            }
+        });
+
+        function downloadSchedule() {
+            window.location.href = "schedule.pdf";
+            // If PDF doesn't exist, show alert
+            setTimeout(function() {
+                alert("📄 If download doesn't start, please add 'schedule.pdf' file to the folder");
+            }, 500);
+        }
+
+        function downloadBrochure() {
+            alert("📘 Brochure PDF would download here.\nAdd 'brochure.pdf' to the folder to enable.");
+        }
+    </script>
+</body>
+</html>

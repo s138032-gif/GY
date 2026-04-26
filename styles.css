@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* Navigation Bar */
+.nav {
+    background: black;
+    padding: 18px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    border-radius: 25px;
+}
+
+.nav a:hover {
+    color: black;
+    background: red;
+}
+
+/* Content area */
+h1, h2, h3, p, ul, .menu-grid, .schedule-table, form, .contact-info {
+    padding: 0 25px;
+}
+
+h1 {
+    color: black;
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: red;
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+h3 {
+    color: black;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+p {
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Image styling */
+.gym-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Slogan */
+.slogan {
+    text-align: center;
+    font-size: 24px;
+    color: red;
+    margin: 25px 0;
+    font-weight: bold;
+}
+
+/* Info box */
+.info-box {
+    background: #f9f9f9;
+    margin: 20px 25px;
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid red;
+}
+
+.info-box p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+/* Menu grid (for trainers and plans) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.menu-item {
+    background: #f9f9f9;
+    border-radius: 15px;
+    padding: 20px;
+    transition: transform 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    border-bottom: 2px solid red;
+    padding-bottom: 8px;
+}
+
+.item-name {
+    font-weight: bold;
+    font-size: 20px;
+    color: black;
+}
+
+.item-price {
+    color: red;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.item-desc {
+    color: #666;
+    margin: 12px 0;
+    line-height: 1.5;
+}
+
+.badge {
+    background: black;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    display: inline-block;
+}
+
+/* Schedule table */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.schedule-table th,
+.schedule-table td {
+    border: 1px solid #ddd;
+    padding: 14px;
+    text-align: center;
+}
+
+.schedule-table th {
+    background: black;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.schedule-table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.schedule-table tr:hover {
+    background: #fff0f0;
+}
+
+/* Lists */
+ul {
+    margin: 15px 0;
+    padding-left: 50px;
+}
+
+li {
+    margin: 8px 0;
+    color: #444;
+}
+
+/* Form styling */
+form {
+    margin: 30px 0;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: black;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 5px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: red;
+}
+
+/* Buttons */
+button, #btn {
+    background: black;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin: 10px 0;
+}
+
+button:hover, #btn:hover {
+    background: red;
+    transform: scale(1.02);
+}
+
+.download-section {
+    text-align: center;
+    margin: 30px 0;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 15px;
+}
+
+.note {
+    font-size: 12px;
+    color: #888;
+    margin-top: 10px;
+}
+
+/* Messages */
+.error {
+    color: red;
+    background: #ffe0e0;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px;
+    border-left: 5px solid red;
+}
+
+.success {
+    color: green;
+    background: #e0ffe0;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px;
+    border-left: 5px solid green;
+}
+
+/* Contact info */
+.contact-info {
+    background: #f5f5f5;
+    margin: 30px 25px;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.contact-info h3 {
+    margin-top: 0;
+}
+
+hr {
+    margin: 25px;
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, white, black, white);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    .schedule-table th,
+    .schedule-table td {
+        padding: 8px;
+        font-size: 12px;
+    }
+    
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}

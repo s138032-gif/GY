@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FitLife Gym - Services</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="index.html">🏠 Home</a>
+            <a href="about.html">ℹ️ About</a>
+            <a href="services.html">🏋️ Services</a>
+            <a href="contact.html">📞 Contact</a>
+        </div>
+
+        <h1>🏋️ Our Services</h1>
+        
+        <h3>💰 Membership Plans</h3>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Monthly Plan</span>
+                    <span class="item-price">$49 / month</span>
+                </div>
+                <div class="item-desc">Full access to gym equipment & group classes. No contract.</div>
+                <span class="badge">Popular</span>
+            </div>
+            
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Yearly Plan</span>
+                    <span class="item-price">$399 / year</span>
+                </div>
+                <div class="item-desc">Save $189 + free personal training session + free protein shake monthly.</div>
+                <span class="badge">Best Value</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-header">
+                    <span class="item-name">Personal Training</span>
+                    <span class="item-price">$30 / session</span>
+                </div>
+                <div class="item-desc">1-on-1 coaching with certified trainer. Customized workout plan.</div>
+                <span class="badge">New</span>
+            </div>
+        </div>
+
+        <h3>📅 Weekly Class Schedule</h3>
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th>Class</th>
+                    <th>Time</th>
+                    <th>Trainer</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>💓 Cardio Burn</td>
+                    <td>6:00 PM - 7:00 PM</td>
+                    <td>Ahmed</td>
+                    <td>60 min</td>
+                </tr>
+                <tr>
+                    <td>🧘 Yoga Flow</td>
+                    <td>7:00 PM - 8:00 PM</td>
+                    <td>Sara</td>
+                    <td>60 min</td>
+                </tr>
+                <tr>
+                    <td>🏋️ Strength Training</td>
+                    <td>8:00 PM - 9:00 PM</td>
+                    <td>Khaled</td>
+                    <td>60 min</td>
+                </tr>
+                <tr>
+                    <td>💃 Zumba</td>
+                    <td>5:00 PM - 6:00 PM</td>
+                    <td>Lina</td>
+                    <td>60 min</td>
+                </tr>
+                <tr>
+                    <td>🧘 Morning Yoga</td>
+                    <td>8:00 AM - 9:00 AM</td>
+                    <td>Sara</td>
+                    <td>60 min</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="download-section">
+            <button id="btn" onclick="downloadPDF()">📄 Download Full Schedule (PDF)</button>
+            <p class="note">Click to download the complete weekly schedule</p>
+        </div>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            // Create a fake PDF download for demo
+            alert("✅ Schedule PDF is ready for download!\n\nIn a real project, place your 'schedule.pdf' file in the same folder.");
+            // Uncomment below line when you have the actual PDF file:
+            // window.location.href = "schedule.pdf";
+        }
+    </script>
+</body>
+</html>
